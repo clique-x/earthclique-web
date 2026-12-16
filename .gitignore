@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+.playwright-mcp
+.claude/settings.local.json
+
+# local QA screenshots and design source files
+/qa-*.jpeg
+/*-header*.png
+/logo
+/mandaladesign

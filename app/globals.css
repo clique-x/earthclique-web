@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+:root {
+  --bg: #0e0d0b;
+  --bg-2: #14120d;
+  --surface: #19150f;
+  --surface-2: #221d15;
+  --text: #f3eee4;
+  --dim: #a89f8e;
+  --faint: #6e665a;
+  --amber: #e8b44a;
+  --amber-soft: #f1c977;
+  --clay: #cc6b3e;
+  --sage: #9db07e;
+  --line: rgba(242, 237, 227, 0.1);
+  --line-strong: rgba(242, 237, 227, 0.22);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      55vw 55vh at 15% 18%,
+      rgba(232, 180, 74, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      45vw 50vh at 85% 78%,
+      rgba(204, 107, 62, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      40vw 40vh at 55% 55%,
+      rgba(157, 176, 126, 0.05),
+      transparent 70%
+    );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+}
+
+.liquid-glass {
+  background-color: rgba(255, 255, 255, 0.04);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Milder glass — used as a surface BEHIND large content (map, hero art)
+   where we want the backdrop pushed back but still hint at glass.
+   Lower blur + lower alpha so it doesn't kill the busy ornament behind. */
+.liquid-glass-mild {
+  background-color: rgba(20, 18, 13, 0.55);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  backdrop-filter: blur(6px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 30px 80px -40px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+.range-amber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--line-strong);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.range-amber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  box-shadow: 0 4px 12px -4px rgba(232, 180, 74, 0.6);
+  transition: transform 0.15s ease;
+}
+.range-amber::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.range-amber::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  box-shadow: 0 4px 12px -4px rgba(232, 180, 74, 0.6);
+}
+
+@layer utilities {
+  @keyframes mandala-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes mandala-spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+  .mandala-spin {
+    animation: mandala-spin 180s linear infinite;
+    will-change: transform;
+    transform-origin: 50% 50%;
+  }
+  .mandala-spin-reverse {
+    animation: mandala-spin-reverse 240s linear infinite;
+    will-change: transform;
+    transform-origin: 50% 50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mandala-spin,
+    .mandala-spin-reverse {
+      animation: none;
+    }
+  }
+
+  @keyframes project-page-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, calc(-100% + var(--frame-h)), 0);
+    }
+  }
+
+  .project-page-scroller {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation-name: project-page-scroll;
+    animation-duration: var(--scroll-duration, 24s);
+    animation-timing-function: cubic-bezier(0.65, 0.05, 0.35, 1);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  .project-frame[data-in-view="true"] .project-page-scroller {
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-page-scroller {
+      animation: none;
+    }
+  }
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Mobile header pill — iOS-style liquid glass that pops on scroll */
+.mobile-pill {
+  background-color: rgba(20, 18, 13, 0);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  backdrop-filter: blur(0px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0);
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  transform: translateZ(0);
+  will-change: backdrop-filter;
+  transition:
+    background-color 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    -webkit-backdrop-filter 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    backdrop-filter 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mobile-pill[data-scrolled] {
+  background-color: rgba(20, 18, 13, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 12px 36px -12px rgba(0, 0, 0, 0.55);
+}
+
+.mobile-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 28%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.mobile-pill[data-scrolled]::before {
+  opacity: 1;
+}
+
+.pill-button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.pill-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-pill,
+  .mobile-pill::before,
+  .pill-button {
+    transition: none;
+  }
+}

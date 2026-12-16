@@ -1,0 +1,198 @@
+---
+description: Earthclique Technologies — project context, design system, build rules
+alwaysApply: true
+---
+
+# Earthclique Technologies — Project Context
+
+This file is the always-on ground truth for the Earthclique agency website build. Read this first every session and treat it as authoritative. If anything in code drifts from this file, this file wins.
+
+---
+
+## 1. Brand & Positioning
+
+**Who we are:** Earthclique Technologies — a digital growth studio.
+**Tagline direction:** *Beautiful sites. Real leads. Growth on autopilot.*
+**Signature mark:** ॐ (used subtly — footer, brand mark, never decorative)
+
+### Positioning
+- Lead with **AI-powered growth** — not "we do everything" generalist.
+- Beachhead niche: **boutique hospitality + wellness brands** (3 of 4 existing clients fit).
+- Secondary lane: **B2B / industrial** (kept in portfolio, never the hero positioning).
+- Tone: premium, confident, design-led. Never the cheap-offshore-dev cliché.
+
+### Markets
+- **India** — efficient, mobile-first builds. WhatsApp-first lead capture. Local SEO.
+- **International** — premium positioning, product-led (Nexus AI), conversion-tracked. Justifies higher rates.
+
+---
+
+## 2. Services (6 lines)
+
+1. Websites & Development
+2. SEO & Content
+3. Performance Marketing (Google + Meta)
+4. App Development
+5. AI Agents
+6. **Nexus AI** — our proprietary marketing-automation product (front-door + lead engine; services are the revenue layer)
+
+---
+
+## 3. Portfolio (real, live projects)
+
+| Project | URL | Industry | What we built |
+|---|---|---|---|
+| Zivayu | zivayu.com | Ayurvedic D2C wellness | Custom e-comm, rewards/coins, doshic consultations, WhatsApp commerce, SEO blog |
+| The Lush Pods | thelushpods.com | Boutique resort, Manali | WordPress + booking + Meta Pixel + GTM tracking |
+| Tri-Mounts | hoteltrimounts.com | Boutique stay, Tirthan Valley | WordPress + heavy SEO/content engine |
+| Swastik Metal Industries | swastikmetalindustries.com | B2B industrial export | Custom Next.js + quote-in-2-hours funnel + WhatsApp |
+
+---
+
+## 4. Tech Stack
+
+- **Framework:** Next.js (App Router) + TypeScript (strict mode)
+- **Styling:** Tailwind CSS + shadcn/ui (avoid the generic shadcn look — always customize to brand tokens)
+- **CMS:** Payload (self-hosted, own the data) — fallback Sanity if speed-to-market matters more
+- **Database:** Supabase (Postgres + auth + storage)
+- **Hosting:** Vercel
+- **Email:** Resend (transactional)
+- **Lead automation:** Nexus AI (in-house)
+- **Package manager:** pnpm (always; never npm or yarn for new commands)
+
+---
+
+## 5. Design System
+
+### Color tokens (use as CSS vars and Tailwind theme)
+```
+--bg:           #0E0D0B   /* warm near-black canvas */
+--bg-2:         #14120D
+--surface:      #19150F   /* card/surface */
+--surface-2:    #221D15   /* elevated surface */
+--text:         #F3EEE4   /* warm cream primary text */
+--dim:          #A89F8E   /* secondary text */
+--faint:        #6E665A   /* tertiary */
+--amber:        #E8B44A   /* PRIMARY accent (CTAs, highlights) */
+--amber-soft:   #F1C977   /* accent hover */
+--clay:         #CC6B3E   /* secondary accent — use sparingly */
+--sage:         #9DB07E   /* tertiary, status indicators only */
+--line:         rgba(242,237,227,0.10)
+--line-strong:  rgba(242,237,227,0.22)
+```
+
+### Typography
+- **Display / headings:** Fraunces (variable, 300–700, italic for the one accent word per headline)
+- **Body:** Hanken Grotesk (300–800)
+- **Mono / labels / eyebrows:** JetBrains Mono (400–600, uppercase, letter-spacing 0.18em)
+
+Load all three from Google Fonts.
+
+### Aesthetic rules
+- Dark, editorial, "organic-tech." Warm — never the cold purple-gradient AI cliché.
+- Generous whitespace. Big serif headlines with one italic accent word in amber.
+- Mono eyebrow label above every section heading.
+- Subtle warm radial-gradient ambient lighting (amber + clay + sage glow) on the dark canvas.
+- Low-opacity grain/noise overlay (~0.04 opacity SVG noise) on every page.
+- **Forbidden moves:** gradient blobs as primary visual, overdone glassmorphism, purple→blue gradients, generic shadcn defaults, bright pure-white backgrounds.
+
+---
+
+## 6. Animation & 3D Stack
+
+- **Three.js + @react-three/fiber + @react-three/drei** — all 3D goes through R3F
+- **@react-three/postprocessing** for bloom / depth-of-field / glitch
+- **GSAP + ScrollTrigger** for scroll-driven animation (all GSAP plugins are now free under Webflow — use SplitText, MorphSVG, DrawSVG, Flip, ScrollSmoother freely)
+- **Lenis** for smooth scroll (sync with GSAP ScrollTrigger via the official adapter)
+- **Motion** (motion.dev) for UI / page transitions
+- **Theatre.js** for complex 3D sequencing if needed
+
+### Animation principles (non-negotiable)
+- Respect `prefers-reduced-motion` — ship a static fallback for every motion-heavy component.
+- Lazy-load all WebGL — never block first paint with 3D.
+- **Mobile fallback:** detect viewport / device perf and serve a lighter version (image / video / static) on mobile or low-end devices. We have huge Indian mobile traffic on mid-range Androids — do not break their experience.
+- Performance targets: LCP < 2.5s, INP < 200ms, CLS < 0.1. Core Web Vitals are SEO ranking factors and we are an SEO agency — never ship anything that breaks them.
+
+---
+
+## 7. Site Structure (homepage scroll)
+
+1. **Hero** — 3D scroll effect, editorial headline, CTAs to Work + Free Audit
+2. **Services** — 6-tile grid
+3. **★ Portfolio / Work** — filterable gallery (All / E-commerce / Hospitality / B2B). Real project imagery, hover reveals, live links. **This is the centerpiece.**
+4. **Nexus AI** — dedicated product section with automation timeline panel + demo CTA
+5. **Approach** — Discover → Build → Automate → Scale
+6. **Dual market (India / Global)** — two-column trust card
+7. **Testimonials** (when collected)
+8. **Lead capture** — qualifying form → WhatsApp + Nexus AI
+9. **Footer** — ॐ signature
+
+---
+
+## 8. Lead Capture Rules
+
+- Form fields, always: name, email, company/website, what-they-need (select), budget range (select), project description (textarea).
+- Primary CTA across the site: **"Free Growth Audit"** — low friction, high value, qualifies prospects.
+- Submissions route to: (1) Nexus AI for automation, (2) WhatsApp deep-link with prefilled message, (3) Resend email to `hello@earthclique.com`.
+- Never use a generic "Contact Us" form. Always qualify.
+
+---
+
+## 9. SEO Architecture
+
+- Next.js Metadata API for per-page meta (title, description, OG, Twitter).
+- **JSON-LD structured data** on every page where applicable: `Organization`, `Service`, `Article`, `FAQPage`, `BreadcrumbList`.
+- Auto-generated `sitemap.xml` + `robots.txt`.
+- `next/image` with width/height to prevent CLS.
+- Semantic HTML — proper `h1`→`h6` hierarchy, one `h1` per page.
+- Pillar-and-cluster internal linking for the blog/resources.
+- **hreflang** for India + international.
+- Programmatic pages: services × industries × locations (e.g., "AI growth for boutique hotels in Manali").
+- Blog/resources via Payload CMS — non-devs publish without touching code.
+
+---
+
+## 10. Phase 2 — Free Tools (lead magnets)
+
+- **Free Website Audit / Grader** — flagship lead magnet. Lighthouse / PageSpeed API powered. Ranks for "website audit" intent. Gates the full report behind email.
+- **AI Meta Tag Generator** — ranks for "[x] generator" terms, demos Nexus AI.
+- **AI Ad Copy Generator** — for performance-marketing prospects.
+- **Live AI Agent demo** — chatbot on the site that books calls (Nexus showcase).
+
+## Phase 3 — Client-Facing Dashboard (part of Nexus AI)
+
+Per-client portal aggregating Search Console rankings, GA4 traffic, Google Ads spend, call tracking, and Nexus lead data. Retention + sales differentiator.
+
+### Build phasing
+1. Core site + design system + CMS/blog + SEO foundation.
+2. Free Website Audit tool.
+3. AI tools + client dashboard inside Nexus AI.
+
+---
+
+## 11. AI / Code Behavior Rules
+
+- Use **pnpm** for all package management.
+- TypeScript **strict mode**.
+- Tailwind for styling; CSS vars for design tokens.
+- Prefer **server components** by default; mark `'use client'` only when needed (animation, interactivity).
+- All 3D through **@react-three/fiber**, never raw Three.js into the DOM.
+- Animation libraries: GSAP for scroll, Motion for UI transitions, Lenis for smooth scroll. Do not mix scroll libraries.
+- Guard browser APIs (`localStorage`, `window`) with `typeof window !== 'undefined'`.
+- All images via `next/image` with explicit width/height.
+- Forms prefer server actions.
+- Never invent new colors or fonts — match the design tokens above.
+- When unsure about a library API, **query the Context7 MCP for current docs** rather than guessing.
+- Use **Magic UI MCP** for animated component scaffolding (marquees, blur-fade text, animated backgrounds) — then customize to brand.
+- Use **Playwright MCP** to visually verify scroll effects and hero animations after building.
+- Use **Figma Dev Mode MCP** to pull exact tokens once designs are ready.
+
+---
+
+## 12. What good looks like
+
+A visitor lands on the site, the hero loads in under 2 seconds even on a mid-range Indian Android, the 3D effect makes them pause, they scroll through the portfolio and click into two live projects, they hit the "Free Growth Audit" CTA, fill out the qualifying form, the lead lands in Nexus AI within a second, and a WhatsApp pre-filled message opens for instant follow-up.
+
+That whole chain should feel inevitable.
+
+**That is the bar.**
