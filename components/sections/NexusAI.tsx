@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { motion } from "motion/react";
+import { TiltCard } from "@/components/ui/tilt-card";
 import NumberTicker from "@/components/nexus/NumberTicker";
 import PulsingDot from "@/components/nexus/PulsingDot";
 
@@ -89,7 +90,7 @@ export default function NexusAI() {
               </Link>
             </div>
 
-            <div className="font-mono rounded-2xl border border-line bg-bg p-7 text-sm">
+            <TiltCard className="font-mono rounded-2xl border border-line bg-bg p-7 text-sm shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
               <div className="mb-2 flex items-baseline justify-between border-b border-line pb-4">
                 <span className="text-xs uppercase tracking-wider text-faint">
                   Leads handled today
@@ -127,7 +128,7 @@ export default function NexusAI() {
                   )}
                 </motion.div>
               ))}
-            </div>
+            </TiltCard>
           </div>
         </div>
       </div>

@@ -286,3 +286,16 @@ body::after {
     transition: none;
   }
 }
+
+/* Hero: the active client's dwell timer */
+@keyframes hero-dwell {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-dwell {
+  animation: hero-dwell linear forwards;
+}
